@@ -12,15 +12,8 @@ View -> Controller -> Service -> Repository -> SQLite
 
 ## 📁 Estrutura do Projeto
 
-src/
-├── model/       # Entidades do domínio
-├── view/        # Interface com o usuário
-├── controller/  # Camada de controle
-├── service/     # Regras de negócio
-└── repository/  # Acesso ao banco de dados
-docs/
-├── diagramas/   # Diagramas UML
-└── requisitos/  # Levantamento de requisitos
+<img width="362" height="170" alt="image" src="https://github.com/user-attachments/assets/356f5982-7328-48ba-8293-cc5fd8dd624a" />
+
 
 ## ▶️ Como executar
 
