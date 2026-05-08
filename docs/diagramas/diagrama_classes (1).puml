@@ -1,0 +1,105 @@
+@startuml diagrama_classes
+title Diagrama de Classes do Domínio
+
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #EEF2FF
+  BorderColor #6366F1
+  HeaderBackgroundColor #6366F1
+  HeaderFontColor #FFFFFF
+  FontName Arial
+  FontSize 12
+}
+skinparam stereotypeCBackgroundColor #E0E7FF
+skinparam ArrowColor #475569
+skinparam linetype ortho
+
+class Cinema {
+  + id : int
+  + nome : str
+  + cidade : str
+  + estado : str
+  + endereco : str
+  + capacidade : int
+}
+
+class Sala {
+  + id : int
+  + numero : int
+  + capacidade : int
+  + cinema_id : int
+}
+
+class Filme {
+  + id : int
+  + titulo : str
+  + duracao_min : int
+  + classificacao : str
+  + sinopse : str
+}
+
+class Genero {
+  + id : int
+  + nome : str
+}
+
+class Diretor {
+  + id : int
+  + nome : str
+  + nacionalidade : str
+}
+
+class Ator {
+  + id : int
+  + nome : str
+  + nacionalidade : str
+}
+
+class Sessao {
+  + id : int
+  + data_hora : str
+  + preco : float
+  + filme_id : int
+  + sala_id : int
+}
+
+class RegistroPublico {
+  + id : int
+  + sessao_id : int
+  + quantidade : int
+  + data_registro : str
+}
+
+class FilmeGenero <<associação>> {
+  + filme_id : int
+  + genero_id : int
+}
+
+class FilmeDiretor <<associação>> {
+  + filme_id : int
+  + diretor_id : int
+}
+
+class FilmeAtor <<associação>> {
+  + filme_id : int
+  + ator_id : int
+  + personagem : str
+}
+
+' Relacionamentos principais
+Cinema "1" o-- "1..*" Sala : possui
+Sala   "1" o-- "0..*" Sessao : recebe
+Filme  "1" o-- "0..*" Sessao : exibido em
+Sessao "1" o-- "0..1" RegistroPublico : gera
+
+' Associações N:N via tabelas intermediárias
+Filme "1" -- "0..*" FilmeGenero
+Genero "1" -- "0..*" FilmeGenero
+
+Filme "1" -- "0..*" FilmeDiretor
+Diretor "1" -- "0..*" FilmeDiretor
+
+Filme "1" -- "0..*" FilmeAtor
+Ator "1" -- "0..*" FilmeAtor
+
+@enduml

@@ -1,0 +1,81 @@
+@startuml sequencia_registrar_publico
+title Diagrama de Sequência – Registrar Público de Sessão
+
+skinparam sequence {
+  ParticipantBackgroundColor #EEF2FF
+  ParticipantBorderColor #6366F1
+  ParticipantFontColor #1E1B4B
+  ActorBackgroundColor #F0FDF4
+  ActorBorderColor #22C55E
+  ArrowColor #475569
+  LifeLineBorderColor #CBD5E1
+  LifeLineBackgroundColor #F8FAFC
+  DividerBackgroundColor #F1F5F9
+  NoteBackgroundColor #FFFBEB
+  NoteBorderColor #D97706
+  FontName Arial
+  FontSize 12
+}
+
+participant "View"       as V  #EEF2FF
+participant "Controller" as C  #EDE9FE
+participant "Service"    as S  #F0FDF4
+participant "Repository" as R  #FFF7ED
+participant "SQLite"     as DB #FEF2F2
+
+V  -> C  : registrar_publico(dados)
+activate C
+
+C  -> S  : registrar_publico(sessao_id, quantidade)
+activate S
+
+S  -> R  : find_by_id(sessao_id)
+activate R
+R  -> DB : SELECT * FROM sessao WHERE id = ?
+activate DB
+DB --> R  : row
+deactivate DB
+R  --> S  : Sessao
+deactivate R
+
+note over S
+  Valida existência da sessão
+  Busca capacidade da sala
+  Valida quantidade ≤ capacidade
+end note
+
+S  -> R  : find_by_sessao(sessao_id)
+activate R
+R  -> DB : SELECT * FROM registro_publico\nWHERE sessao_id = ?
+activate DB
+DB --> R  : None
+deactivate DB
+R  --> S  : None
+deactivate R
+
+note over S
+  Verifica duplicidade:
+  None = pode registrar
+end note
+
+S  -> R  : save(registro)
+activate R
+R  -> DB : INSERT INTO registro_publico\n(sessao_id, quantidade, data_registro)
+activate DB
+DB --> R  : lastrowid
+deactivate DB
+R  --> S  : RegistroPublico
+deactivate R
+
+S  --> C  : RegistroPublico
+deactivate S
+
+C  --> V  : {sucesso: True, dados: registro}
+deactivate C
+
+note over V
+  Exibe confirmação
+  com quantidade registrada
+end note
+
+@enduml

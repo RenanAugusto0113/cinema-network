@@ -1,0 +1,51 @@
+@startuml atividade_cadastrar_sessao
+title Diagrama de Atividade – Cadastrar Sessão
+
+skinparam activity {
+  BackgroundColor #EEF2FF
+  BorderColor #6366F1
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #D97706
+  StartColor #1E293B
+  EndColor #1E293B
+  FontName Arial
+  FontSize 12
+}
+skinparam ArrowColor #475569
+
+start
+
+:Selecionar filme;
+:Selecionar sala do cinema;
+:Informar data, hora e preço;
+
+if (Filme existe?) then (Sim)
+else (Não)
+  #FFE4E6:Exibir erro:\nFilme não encontrado;
+  stop
+endif
+
+if (Sala existe?) then (Sim)
+else (Não)
+  #FFE4E6:Exibir erro:\nSala não encontrada;
+  stop
+endif
+
+if (Formato de data/hora válido?) then (Sim)
+else (Não)
+  #FFE4E6:Exibir erro:\nFormato inválido (YYYY-MM-DD HH:MM);
+  stop
+endif
+
+if (Há conflito de horário na sala?\n(duração + 30 min de intervalo)) then (Não)
+else (Sim)
+  #FFE4E6:Exibir erro:\nConflito de horário na sala;
+  stop
+endif
+
+:Salvar sessão no banco de dados;
+#DCFCE7:Exibir confirmação com ID da sessão;
+
+stop
+
+@enduml

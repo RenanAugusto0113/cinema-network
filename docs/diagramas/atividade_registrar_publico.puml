@@ -1,0 +1,46 @@
+@startuml atividade_registrar_publico
+title Diagrama de Atividade – Registrar Público de Sessão
+
+skinparam activity {
+  BackgroundColor #EEF2FF
+  BorderColor #6366F1
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #D97706
+  StartColor #1E293B
+  EndColor #1E293B
+  FontName Arial
+  FontSize 12
+}
+skinparam ArrowColor #475569
+
+start
+
+:Selecionar cinema;
+:Selecionar sessão;
+
+if (Sessão existe?) then (Sim)
+else (Não)
+  #FFE4E6:Exibir erro:\nSessão não encontrada;
+  stop
+endif
+
+:Informar quantidade de espectadores;
+
+if (Quantidade ≤ capacidade da sala?) then (Sim)
+else (Não)
+  #FFE4E6:Exibir erro:\nCapacidade da sala excedida;
+  stop
+endif
+
+if (Já existe registro para esta sessão?) then (Não)
+else (Sim)
+  #FFE4E6:Exibir erro:\nRegistro duplicado;
+  stop
+endif
+
+:Salvar registro no banco de dados;
+#DCFCE7:Exibir confirmação de sucesso;
+
+stop
+
+@enduml
