@@ -10,10 +10,9 @@ MVC + Service + Repository com persistência em SQLite.
 
 View -> Controller -> Service -> Repository -> SQLite
 
-## 📁 Estrutura do Projeto
+## 📝 Recado:
 
-<img width="362" height="170" alt="image" src="https://github.com/user-attachments/assets/356f5982-7328-48ba-8293-cc5fd8dd624a" />
-
+Por favor, ignore alguns dos commits em inglês, é um costume meu que as vezes eu faço sem perceber
 
 ## ▶️ Como executar
 
